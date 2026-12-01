@@ -6,7 +6,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header>
         <div class="logo">The Slice</div>
         <nav>
@@ -61,15 +60,94 @@
             </div>
         </section>
 
-        <!--Study Hub Info Section-->
+        <!-- STUDY HUB SECTION -->
         <section id="study-hub" class="section study-hub-section">
-            <h2>Study Hub Packages & Guidelines</h2>
-            <div class="rules-box">
-                <ul>
-                    <li><strong>Amenities:</strong> High-speed Wi-Fi, individual power outlets, ergonomic chairs.</li>
-                    <li><strong>Zones:</strong> Silent Study Zone & Group Discussion Rooms available.</li>
-                    <li><strong>Bundles:</strong> Hourly/Daily access paired with complemantary coffee & pastry discount</li>
-                </ul>
+        <h2>Study Hub Packages & Guidelines</h2>
+        <p class="study-intro">Find your perfect space to focus, study, and collaborate. Choose the study area that best suits your needs!</p>
+
+        <!-- STUDY HUB GALLERY -->
+        <div class="features-grid">
+
+            <!-- PRIVATE STUDY BOOTHS -->
+            <div class="feature-card">
+                <img src="images/studyhub-private-booths.jpg" alt="Private Study Booths">
+                <h3>Private Study Booths</h3>
+                <p>Enjoy a quiet and private space designed for individual studying and concentration.</p>
+                <button type="button" class="book-now" data-zone="Private Study Booths">Book Now</button>
+            </div>
+
+            <!-- INDIVIDUAL STUDY DESKS -->
+            <div class="feature-card">
+                <img src="images/studyhub-individual-desks.jpg" alt="Individual Study Desks">
+                <h3>Individual Study Desks</h3>
+                <p>Comfortable individual desks perfect for reading, studying, and completing tasks.</p>
+                <button type="button" class="book-now" data-zone="Individual Study Desks">Book Now</button>
+            </div>
+
+            <!-- LIBRARY STUDY AREA -->
+            <div class="feature-card">
+                <img src="images/studyhub-library-tables.jpg" alt="Library Study Area">
+                <h3>Library Study Area</h3>
+                <p>A spacious and welcoming environment for reading and productive study sessions.</p>
+                <button type="button" class="book-now" data-zone="Library Study Area">Book Now</button>
+            </div>
+        </div>
+
+            <!-- STUDY HUB BOOKING SECTION -->
+            <div class="booking-container" id="booking">
+                <!-- LEFT SIDE: STUDY HUB INFORMATION -->
+                <div class="booking-info">
+                    <h3>Your Study Hub Experience</h3>
+                    <ul>
+                        <li><strong>Amenities:</strong> High-speed Wi-Fi, individual power outlets, and comfortable chairs.</li>
+                        <li><strong>Zones:</strong> Silent Study Zone and Group Discussion Rooms are available.</li>
+                        <li><strong>Bundles:</strong> Hourly or daily access paired with complimentary coffee and pastry discounts.</li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT SIDE: BOOKING FORM CARD -->
+                <div class="booking-form-container">
+                    <h3>Book Your Study Space</h3>
+                    <p>Complete the form to reserve your preferred study area at The Slice.</p>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label for="booking-name">Full Name</label>
+                            <input type="text" id="booking-name" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="study-zone">Choose Study Area</label>
+                            <select id="study-zone" required>
+                                <option value="Private Study Booths">Private Study Booths</option>
+                                <option value="Individual Study Desks">Individual Study Desks</option>
+                                <option value="Library Study Area">Library Study Area</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-duration">Booking Duration</label>
+                            <select id="booking-duration" required>
+                                <option value="1 Hour">1 Hour</option>
+                                <option value="2 Hours">2 Hours</option>
+                                <option value="Whole Day" selected>Whole Day</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-date">Booking Date</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+
+                        <button type="submit" class="booking-button">Confirm Booking</button>
+                    </form>
+                </div>
+                <div class="saved-bookings">
+                    <h3>My Bookings</h3>
+                    <button type="button" class="booking-button" id="view-bookings">View My Bookings</button>
+                    <div id="bookings-list"></div>
+                </div>
+                    <div id="booking-result"></div>
+                </div>
             </div>
         </section>
 
@@ -77,7 +155,34 @@
         <section id="contact" class="section contact-section">
             <h2>Get In Touch</h2>
             <p>Have questions or custom catering requests? Send us a message or visit our study hub!</p>
-            <p class="contact-details">📍Location: Main Street | 📞 Phone: +63 912 345 6789 | 📧 Email: info@the-slice.com</p>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>📍 Location: Main Street</p>
+                    <p>📞 Phone: +63 912 345 6789</p>
+                    <p>📧 Email: info@the-slice.com</p>
+                    <p class="contact-message">We'd love to hear from you! Feel free to send us your questions and inquiries.</p>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Enter your subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>           
+            </div>
         </section> 
     </main>
 
@@ -86,6 +191,6 @@
         <p>&copy; 2026 The Slice. Prepared by Apas, Reanna Julia T.</p>
         <p>Disclaimer: This is a fictional website created for educational purposes only.</p>
     </footer>
+<script src="script.js"></script>
 </body>
-
 </html>

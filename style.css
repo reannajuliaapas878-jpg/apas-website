@@ -20,6 +20,10 @@ body {
     line-height: 1.6;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 h1, h2, h3 {
     font-family: 'Playfair Display', serif;
     color: #6F4E37;
@@ -171,6 +175,26 @@ nav a:hover {
     font-size: 1.3rem;
 }
 
+/* BOOK NOW BUTTON */
+.book-now {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.5rem;
+    background-color: #6F4E37;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.book-now:hover {
+    background-color: #9CAF88;
+    transform: translateY(-2px);
+}
+
 /* Study Hub Rules Box */
 .rules-box {
     background-color: #ffffff;
@@ -198,6 +222,106 @@ nav a:hover {
     color: #6F4E37;
 }
 
+.contact-container {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2rem;
+    max-width: 950px;
+    margin: 2.5rem auto 0;
+    align-items: stretch;
+}
+
+/* LEFT SIDE: CONTACT INFORMATION */
+.contact-info {
+    background-color: #F4EFE6;
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid #9CAF88;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+.contact-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info p {
+    text-align: left;
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+}
+
+.contact-message {
+    margin-top: 2rem;
+    color: #6F4E37;
+    font-style: italic;
+}
+
+/* RIGHT SIDE: CONTACT FORM */
+.contact-form {
+    background-color: #ffffff;
+    padding: 2rem;
+    border: 1px solid #e2ddd5;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+.contact-form .form-group {
+    margin-bottom: 1.2rem;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #6F4E37;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid #d8d1c7;
+    border-radius: 6px;
+    background-color: #FDFBF7;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: 2px solid #9CAF88;
+    border-color: #9CAF88;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.submit-button {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #6F4E37;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-button:hover {
+    background-color: #9CAF88;
+}
+
+/* RESPONSIVE CONTACT LAYOUT */
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Footer Styling */
 footer {
     background-color: #6F4E37;
@@ -210,4 +334,113 @@ footer {
 footer p {
     margin: 0.3rem 0;
     font-size: 0.95rem;
+}
+
+/* STUDY HUB BOOKING SECTION */
+.booking-container {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2rem;
+    margin-top: 3rem;
+    align-items: stretch;
+}
+
+/* LEFT SIDE: STUDY HUB INFORMATION */
+.booking-info {
+    background-color: #F4EFE6;
+    padding: 2rem;
+    border-radius: 8px;
+    border-left: 5px solid #9CAF88;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+}
+
+.booking-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.booking-info ul {
+    padding-left: 1.2rem;
+}
+
+.booking-info li {
+    margin-bottom: 1.2rem;
+    line-height: 1.8;
+}
+
+/* RIGHT SIDE: BOOKING FORM */
+.booking-form-container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    border: 1px solid #e2ddd5;
+}
+
+.booking-form-container h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.booking-form-container p {
+    margin-bottom: 1.5rem;
+    color: #555555;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #6F4E37;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.85rem;
+    border: 1px solid #d8d1c7;
+    border-radius: 6px;
+    background-color: #FDFBF7;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: 2px solid #9CAF88;
+    border-color: #9CAF88;
+}
+
+.booking-button {
+    width: 100%;
+    padding: 0.9rem;
+    background-color: #6F4E37;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.booking-button:hover {
+    background-color: #9CAF88;
+}
+
+#booking-result {
+    margin-top: 1rem;
+    color: #6F4E37;
+    font-weight: 600;
+}
+
+/* RESPONSIVE BOOKING LAYOUT */
+@media (max-width: 768px) {
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
 }
