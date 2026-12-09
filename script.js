@@ -68,17 +68,27 @@ bookingForm.addEventListener("submit", function(event) {
         " has been recorded.";
 
     bookingForm.reset();
+    renderBookings();
 });
 
 
-// VIEW SAVED BOOKINGS
+// ===== VIEW SAVED BOOKINGS =====
 
 const viewBookingsButton = document.getElementById("view-bookings");
 const bookingsList = document.getElementById("bookings-list");
 
 let editingIndex = null;
 
-viewBookingsButton.addEventListener("click", function() {
+// Study Hub photos
+const bookingImages = {
+    "Private Study Booths": "images/studyhub-private-booths.jpg",
+    "Individual Study Desks": "images/studyhub-individual-desks.jpg",
+    "Library Study Area": "images/studyhub-library-tables.jpg"
+};
+
+// DISPLAY BOOKINGS
+function renderBookings() {
+
     const bookings = JSON.parse(localStorage.getItem("theSliceBookings")) || [];
 
     bookingsList.innerHTML = "";
@@ -89,26 +99,59 @@ viewBookingsButton.addEventListener("click", function() {
     }
 
     bookings.forEach(function(booking, index) {
+
         const bookingItem = document.createElement("div");
+        bookingItem.className = "booking-card";
 
-        bookingItem.innerHTML = `
-            <h4>Booking ${index + 1}</h4>
-            <p><strong>Name:</strong> ${booking.name}</p>
-            <p><strong>Study Zone:</strong> ${booking.zone}</p>
-            <p><strong>Duration:</strong> ${booking.duration}</p>
-            <p><strong>Date:</strong> ${booking.date}</p>
+        // Study Hub Photo
+        const photo = document.createElement("img");
+        photo.src = bookingImages[booking.zone] || "images/studyhub.png";
+        photo.alt = booking.zone;
+        photo.className = "booking-photo";
 
-            <button type="button" class="edit-booking">Edit Booking</button>
-            <button type="button" class="delete-booking">Delete Booking</button>
-            <hr>
-        `;
+        bookingItem.appendChild(photo);
 
-        bookingsList.appendChild(bookingItem);
+        const content = document.createElement("div");
+        content.className = "booking-card-content";
 
-        // EDIT BOOKING
-        const editButton = bookingItem.querySelector(".edit-booking");
+        // Booking Number
+        const badge = document.createElement("span");
+        badge.className = "booking-number";
+        badge.textContent = "BOOKING " + (index + 1);
+
+        content.appendChild(badge);
+
+        // Booking Title
+        const title = document.createElement("h4");
+        title.textContent = booking.zone;
+        content.appendChild(title);
+
+        // Booking Details
+        function addDetail(label, value) {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+
+            strong.textContent = label + ": ";
+
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value || ""));
+
+            content.appendChild(p);
+        }
+
+        addDetail("Name", booking.name);
+        addDetail("Study Zone", booking.zone);
+        addDetail("Duration", booking.duration);
+        addDetail("Date", booking.date);
+
+        // Edit Button
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "edit-booking";
+        editButton.textContent = "Edit Booking";
 
         editButton.addEventListener("click", function() {
+
             editingIndex = index;
 
             document.getElementById("booking-name").value = booking.name;
@@ -121,20 +164,65 @@ viewBookingsButton.addEventListener("click", function() {
             });
 
             document.getElementById("booking-result").textContent =
-                "Editing Booking " + (index + 1) + ". Submit to save changes.";
+                "Editing Booking " + (index + 1) +
+                ". Submit to save changes.";
         });
 
-        // DELETE BOOKING
-        const deleteButton = bookingItem.querySelector(".delete-booking");
+        // Delete Button
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-booking";
+        deleteButton.textContent = "Delete Booking";
 
         deleteButton.addEventListener("click", function() {
-            let savedBookings = JSON.parse(localStorage.getItem("theSliceBookings")) || [];
+
+            let savedBookings =
+                JSON.parse(localStorage.getItem("theSliceBookings")) || [];
 
             savedBookings.splice(index, 1);
 
-            localStorage.setItem("theSliceBookings", JSON.stringify(savedBookings));
+            localStorage.setItem(
+                "theSliceBookings",
+                JSON.stringify(savedBookings)
+            );
 
-            viewBookingsButton.click();
+            renderBookings();
         });
+
+        content.appendChild(editButton);
+        content.appendChild(deleteButton);
+
+        bookingItem.appendChild(content);
+        bookingsList.appendChild(bookingItem);
+    });
+}
+
+// VIEW MY BOOKINGS BUTTON
+viewBookingsButton.addEventListener("click", renderBookings);
+
+// ===== OPEN MENU POP-UP =====
+function openMenu(menuId) {
+    const menu = document.getElementById(menuId);
+
+    if (menu) {
+        menu.style.display = "flex";
+    }
+}
+
+// ===== CLOSE MENU POP-UP =====
+function closeMenu(menuId) {
+    const menu = document.getElementById(menuId);
+
+    if (menu) {
+        menu.style.display = "none";
+    }
+}
+
+// Close menu when clicking outside the pop-up
+document.querySelectorAll(".menu-modal").forEach(function(modal) {
+    modal.addEventListener("click", function(event) {
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
     });
 });

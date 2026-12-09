@@ -33,32 +33,234 @@
         </section>
 
         <!--Business Overview & About Us-->
-        <!--About Section-->
-        <section id="about" class="section about-section">
-            <h2>About The Slice</h2>
-            <p>The slice is a unique hybrid community space conceptualized to combine an artisanal pastry bakery, a specialty coffee cafe, and a quiet, conductive study hub designed for students, remote workers, and freelancers. We offer pastries, gourmet beverages, and dedicated study amenities with high-speed internet and power outlets.</p>
-        </section>
 
-        <section id="menu" class="section features-section">
-            <h2>Key Offerings</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <img src="images/pastry.png" alt ="Pastries">
-                    <h3>Interactive Pastry & Cafe Menu</h3>
-                    <p>A rich digital menu featuring freshly baked pastries, gourmet cakes, dietary tags and cafe pricing.</p>
-                </div>
-                <div class="feature-card">
-                    <img src="images/studyhub.png" alt="Study Hub Workspace with wi-fi and power outlets">
-                    <h3>Study Hub Seat & Room Booking</h3>
-                    <p>Reserve dedicted quiet seats or book private discussion rooms for group study and projects.</p>
-                </div>
-                <div class="feature-card">
-                    <img src="images/coffee.png" alt="Specialty Coffee">
-                    <h3>Specialty Coffee & Beverage Ordering</h3>
-                    <p>Order specialty coffee, teas, and beverages for dine-in or take-out with options for customization and dietary preferences.</p>
+    <section id="menu" class="section features-section">
+        <h2>Key Offerings</h2>
+
+        <div class="features-grid">
+
+            <!-- Pastry Menu -->
+            <div class="feature-card">
+                <img src="images/pastry.png" alt="Pastries">
+                <h3>Interactive Pastry & Cafe Menu</h3>
+                <p>A rich digital menu featuring freshly baked pastries, gourmet cakes, dietary tags and cafe pricing.</p>
+
+                <button class="menu-button" onclick="openMenu('pastry-menu')">
+                    View Menu
+                </button>
+
+                <button class="order-button" onclick="openMenu('pastry-menu')">
+                    Order Pastries
+                </button>
+            </div>
+
+            <!-- Study Hub -->
+            <div class="feature-card">
+                <img src="images/studyhub.png" alt="Study Hub Workspace">
+                <h3>Study Hub Seat & Room Booking</h3>
+                <p>Reserve dedicated quiet seats or book private discussion rooms for group study and projects.</p>
+
+                <button class="menu-button" onclick="openMenu('studyhub-menu')">
+                    View Packages
+                </button>
+            </div>
+
+            <!-- Coffee Menu -->
+            <div class="feature-card">
+                <img src="images/coffee.png" alt="Specialty Coffee">
+                <h3>Specialty Coffee & Beverage Ordering</h3>
+                <p>Order specialty coffee, teas, and beverages for dine-in or take-out with customization options.</p>
+
+                <button class="menu-button" onclick="openMenu('coffee-menu')">
+                    View Menu
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PASTRY MENU POP-UP -->
+    <div id="pastry-menu" class="menu-modal">
+        <div class="menu-modal-content">
+            <button class="close-menu" onclick="closeMenu('pastry-menu')">&times;</button>
+
+            <h2>Our Pastry Menu</h2>
+            <p>Freshly baked treats from The Slice.</p>
+
+            <div class="menu-item">
+                <img src="images/butter-croissant.jpg" alt="Butter Croissant">
+                <div class="menu-item-info">
+                    <h3>Butter Croissant</h3>
+                    <span>₱85.00</span>
                 </div>
             </div>
-        </section>
+
+            <div class="menu-item">
+                <img src="images/chocolate-brownie.jpg" alt="Chocolate Brownie">
+                <div class="menu-item-info">
+                    <h3>Chocolate Brownie</h3>
+                    <span>₱65.00</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/blueberry-muffin.jpg" alt="Blueberry Muffin">
+                <div class="menu-item-info">
+                    <h3>Blueberry Muffin</h3>
+                    <span>₱75.00</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/cinnamon-roll.jpg" alt="Cinnamon Roll">
+                <div class="menu-item-info">
+                    <h3>Cinnamon Roll</h3>
+                    <span>₱95.00</span>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="images/chocolate-cake.jpg" alt="Chocolate Cake">
+                <div class="menu-item-info">
+                    <h3>Chocolate Cake Slice</h3>
+                    <span>₱120.00</span>
+                </div>
+            </div>
+
+
+            <button class="order-button" onclick="closeMenu('pastry-menu')">
+                Close Menu
+            </button>
+        </div>
+    </div>
+
+
+    <!-- STUDY HUB PACKAGES POP-UP -->
+    <div id="studyhub-menu" class="menu-modal">
+        <div class="menu-modal-content">
+            <button class="close-menu" onclick="closeMenu('studyhub-menu')">&times;</button>
+
+        <h2>Our Study Hub Packages</h2>
+        <p>Find your perfect space to focus, learn, and create.</p>
+
+        <div class="menu-item">
+            <img src="images/private-booth.png" alt="Private Study Booth">
+            <div class="menu-item-info">
+                <h3>Private Study Booths</h3>
+                <p>Quiet and private space for individual studying.</p>
+                <span>₱150.00 / hour</span>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <img src="images/individual-desk.png" alt="Individual Study Desk">
+            <div class="menu-item-info">
+                <h3>Individual Study Desks</h3>
+                <p>Comfortable personal workspace for focused studying.</p>
+                <span>₱50.00 / hour</span>
+            </div>
+        </div>
+
+        <div class="menu-item">
+            <img src="images/library-area.jpg" alt="Library Study Area">
+            <div class="menu-item-info">
+                <h3>Library Study Area</h3>
+                <p>Shared study space for reading and schoolwork.</p>
+                <span>₱75.00 / hour</span>
+            </div>
+        </div>
+    
+            <button class="menu-button" onclick="closeMenu('studyhub-menu')">
+                Close Menu
+            </button>
+        </div>
+    </div>
+
+
+    <!-- COFFEE MENU POP-UP -->
+    <div id="coffee-menu" class="menu-modal">
+        <div class="menu-modal-content">
+            <button class="close-menu" onclick="closeMenu('coffee-menu')">&times;</button>
+
+    <h2>Our Coffee & Beverage Menu</h2>
+    <p>Freshly brewed happiness at The Slice.</p>
+
+    <h3 class="menu-category">☕ HOT COFFEE</h3>
+
+    <div class="menu-item">
+        <img src="images/americano.jpg" alt="Hot Americano">
+        <div class="menu-item-info">
+            <h3>Hot Americano</h3>
+            <span>₱90.00</span>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <img src="images/cafe-latte.jpg" alt="Hot Cafe Latte">
+        <div class="menu-item-info">
+            <h3>Hot Cafe Latte</h3>
+            <span>₱120.00</span>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <img src="images/cappuccino.jpg" alt="Hot Cappuccino">
+        <div class="menu-item-info">
+            <h3>Hot Cappuccino</h3>
+            <span>₱120.00</span>
+        </div>
+    </div>
+
+    <h3 class="menu-category">🧊 ICED COFFEE</h3>
+
+    <div class="menu-item">
+        <img src="images/iced-americano.jpg" alt="Iced Americano">
+        <div class="menu-item-info">
+            <h3>Iced Americano</h3>
+            <span>₱100.00</span>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <img src="images/iced-latte.jpg" alt="Iced Cafe Latte">
+        <div class="menu-item-info">
+            <h3>Iced Cafe Latte</h3>
+            <span>₱130.00</span>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <img src="images/caramel-macchiato.jpg" alt="Iced Caramel Macchiato">
+        <div class="menu-item-info">
+            <h3>Iced Caramel Macchiato</h3>
+            <span>₱140.00</span>
+        </div>
+    </div>
+
+    <h3 class="menu-category">🍵 MATCHA</h3>
+
+    <div class="menu-item">
+        <img src="images/matcha-latte.jpg" alt="Matcha Latte">
+        <div class="menu-item-info">
+            <h3>Matcha Latte</h3>
+            <span>₱140.00</span>
+        </div>
+    </div>
+
+    <div class="menu-item">
+        <img src="images/iced-matcha.jpg" alt="Iced Matcha Latte">
+        <div class="menu-item-info">
+            <h3>Iced Matcha Latte</h3>
+            <span>₱150.00</span>
+        </div>
+    </div>
+
+            <button class="menu-button" onclick="closeMenu('coffee-menu')">
+                Close Menu
+            </button>
+        </div>
+    </div>
 
         <!-- STUDY HUB SECTION -->
         <section id="study-hub" class="section study-hub-section">
@@ -185,6 +387,7 @@
             </div>
         </section> 
     </main>
+    <a href="#home" class="back-to-top">Back to Top</a>
 
     <!--Footer-->
     <footer>
